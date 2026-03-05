@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barbearia Elite | Estilo Moderno</title>
+    
+    <!-- Fontes do Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- Variáveis de CSS (Tema Preto e Azul) --- */
+        :root {
+            --primary-color: #00a8ff; /* Azul vibrante */
+            --primary-hover: #0097e6; /* Azul mais escuro para hover */
+            --bg-dark: #0f0f0f;       /* Preto quase puro */
+            --bg-card: #1a1a1a;       /* Cinza muito escuro */
+            --text-light: #f5f5f5;
+            --text-gray: #b0b0b0;
+            --whatsapp-green: #25D366;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary-color);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* --- Utilitários --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: var(--primary-color);
+            margin: 10px auto 0;
+            box-shadow: 0 0 10px var(--primary-color); /* Brilho azul */
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-gray);
+            margin-bottom: 3rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* --- Header & Navegação --- */
+        header {
+            background-color: rgba(15, 15, 15, 0.95);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #333;
+            backdrop-filter: blur(10px);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 1px;
+            color: #fff;
+        }
+
+        .logo span {
+            color: var(--primary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+            text-shadow: 0 0 5px rgba(0, 168, 255, 0.5);
+        }
+
+        .btn-nav {
+            border: 2px solid var(--primary-color);
+            padding: 8px 20px;
+            border-radius: 4px;
+            color: var(--primary-color);
+        }
+
+        .btn-nav:hover {
+            background-color: var(--primary-color);
+            color: var(--bg-dark);
+            box-shadow: 0 0 15px rgba(0, 168, 255, 0.4);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 100vh;
+            /* Fundo escuro com uma imagem genérica barbearia */
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.8)), url('https://picsum.photos/seed/barber-dark/1920/1080') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 80px;
+            position: relative;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 0 4px 10px rgba(0,0,0,0.8);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: #ccc;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: var(--bg-dark);
+            padding: 15px 40px;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-radius: 4px;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(0, 168, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 168, 255, 0.5);
+        }
+
+        /* --- Seção de Serviços e Preços --- */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: var(--bg-card);
+            padding: 40px 30px;
+            border-radius: 8px;
+            border: 1px solid #333;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .service-card:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .price-list {
+            text-align: left;
+            margin-top: 20px;
+        }
+
+        .price-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 15px;
+            border-bottom: 1px dotted #444;
+            padding-bottom: 5px;
+        }
+
+        .price-item h4 {
+            font-size: 1.1rem;
+            color: #fff;
+        }
+
+        .price-item .price {
+            color: var(--primary-color);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        /* --- Galeria de Fotos (Com as fotos solicitadas) --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            height: 350px; /* Altura fixa para uniformidade */
+            border: 1px solid #333;
+            background: #000;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Garante que a imagem preencha o espaço sem distorcer */
+            transition: transform 0.5s ease, filter 0.5s ease;
+            filter: grayscale(80%); /* Começa levemente preto e branco */
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+            filter: grayscale(0%); /* Fica colorida ao passar o mouse */
+        }
+
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            opacity: 0;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            padding-bottom: 20px;
+        }
+
+        .gallery-item:hover .overlay {
+            opacity: 1;
+        }
+
+        .overlay span {
+            color: var(--primary-color);
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* --- Localização e Mapa --- */
+        .location-container {
+            display: flex;
+            flex-wrap: wrap;
+            background-color: var(--bg-card);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border: 1px solid #333;
+        }
+
+        .location-info {
+            flex: 1;
+            padding: 50px;
+            min-width: 300px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 30px;
+        }
+
+        .info-icon {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            margin-right: 20px;
+            margin-top: 5px;
+        }
+
+        .info-text h4 {
+            color: #fff;
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .info-text p {
+            color: var(--text-gray);
+        }
+
+        .map-wrapper {
+            flex: 1;
+            min-width: 300px;
+            height: 400px;
+            position: relative;
+        }
+
+        .map-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            filter: grayscale(100%) invert(92%) contrast(83%); /* Mapa estilo dark mode */
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: #000;
+            padding: 40px 0;
+            text-align: center;
+            border-top: 1px solid #333;
+        }
+
+        .social-links {
+            margin-bottom: 20px;
+        }
+
+        .social-links a {
+            display: inline-block;
+            margin: 0 10px;
+            color: var(--text-gray);
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .copyright {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* --- Botão Flutuante WhatsApp --- */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--whatsapp-green);
+            color: #fff;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            z-index: 2000;
+            transition: var(--transition);
+            animation: pulse-blue 2s infinite; /* Animação customizada com brilho azul no fundo */
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            background-color: #20b858;
+        }
+
+        @keyframes pulse-blue {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(0, 168, 255, 0); } /* Reflexo azul */
+            100% { box-shadow: 0 0 0 0 rgba(0, 168, 255, 0); }
+        }
+
+        /* --- Responsividade --- */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .nav-links {
+                display: none; /* Simplificação para mobile */
+            }
+            
+            .location-info {
+                padding: 30px;
+            }
+
+            .map-wrapper {
+                height: 300px;
+            }
+            
+            .gallery-item {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navegação -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">BARBEARIA <span>ELITE</span></div>
+                <div class="nav-links">
+                    <a href="#home">Início</a>
+                    <a href="#servicos">Serviços</a>
+                    <a href="#galeria">Galeria</a>
+                    <a href="#contato">Contato</a>
+                    <a href="https://wa.me/5511999999999" class="btn-nav">Agendar</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <main>
+        <section id="home" class="hero">
+            <div class="container hero-content">
+                <h1>Estilo & Tradição</h1>
+                <p>O melhor corte, a melhor barba. Experiência premium em um ambiente exclusivo.</p>
+                <a href="https://wa.me/5511999999999" class="btn-primary">Agendar Horário</a>
+            </div>
+        </section>
+
+        <!-- Serviços e Preços -->
+        <section id="servicos" class="section-padding">
+            <div class="container">
+                <h2 class="section-title">Nossos Serviços</h2>
+                <p class="section-subtitle">Qualidade, técnica e os melhores produtos para você.</p>
+                
+                <div class="services-grid">
+                    <!-- Card 1: Cabelo -->
+                    <article class="service-card">
+                        <div class="service-icon">✂️</div>
+                        <h3>Cabelo</h3>
+                        <div class="price-list">
+                            <div class="price-item">
+                                <h4>Corte Social / Degradê</h4>
+                                <span class="price">R$ 50,00</span>
+                            </div>
+                            <div class="price-item">
+                                <h4>Corte Infantil</h4>
+                                <span class="price">R$ 40,00</span>
+                            </div>
+                            <div class="price-item">
+                                <h4>Pezinho / Acabamento</h4>
+                                <span class="price">R$ 20,00</span>
+                            </div>
+                            <div class="price-item">
+                                <h4>Camuflagem</h4>
+                                <span class="price">R$ 35,00</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Card 2: Barba -->
+                    <article class="service-card">
+                        <div class="service-icon">🧔</div>
+                        <h3>Barba</h3>
+                        <div class="price-list">
+                            <div class="price-item">
+                                <h4>Barba Completa</h4>
+                                <span class="price">R$ 40,00</span>
+                            </div>
+                            <div class="price-item">
+                                <h4>Barba Modeladora</h4>
+                                <span class="price">R$ 30,00</span>
+                            </div>
+                            <div class="price-item">
+                                <h4>Toalha Quente</h4>
+                                <span class="price">R$ 15,00</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Card 3: Combos -->
+                    <article class="service-card">
+                        <div class="service-icon">💈</div>
+                        <h3>Combos</h3>
+                        <div class="price-list">
+                            <div class="price-item">
+                                <h4>Cabelo + Barba</h4>
+                                <span class="price">R$ 80,00</span>
+                            </div>
+                            <div class="price-item">
+                                <h4>Pezinho + Barba</h4>
+                                <span class="price">R$ 50,00</span>
+                            </div>
+                            <div class="price-item">
+                                <h4>Combo Executivo</h4>
+                                <span class="price">R$ 110,00</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Galeria de Fotos (FOTOS SOLICITADAS) -->
+        <section id="galeria" class="section-padding" style="background-color: #121212;">
+            <div class="container">
+                <h2 class="section-title">Nossa Galeria</h2>
+                <p class="section-subtitle">Confira o nosso estilo e nossas ilustrações exclusivas.</p>
+
+                <div class="gallery-grid">
+                    
+                    <!-- Foto 1: Iucho -->
+                    <div class="gallery-item">
+                        <img src="https://z-cdn-media.chatglm.cn/files/a486af33-4709-47ce-9152-bad4296075fe.jpg?auth_key=1872677318-70362b7dc9cf4d269512c03680bca431-0-6d4f93e5007ba6561cb2b045ad61e4a3" alt="Iucho Vintage Poster">
+                        <div class="overlay"><span>Edição Limitada</span></div>
+                    </div>
+
+                    <!-- Foto 2: Barber Pole Alado -->
+                    <div class="gallery-item">
+                        <img src="https://z-cdn-media.chatglm.cn/files/929a665f-7aad-4720-8d4b-af1e9b075781.jpg?auth_key=1872677318-8e63d0ebd05e46e3a4b6733c14fd6d67-0-2f1f7d60ca4870e95d1923a6f60fe242" alt="Barber Pole Alado">
+                        <div class="overlay"><span>Tradição</span></div>
+                    </div>
+
+                    <!-- Foto 3: Coroa e Homem -->
+                    <div class="gallery-item">
+                        <img src="https://z-cdn-media.chatglm.cn/files/43906650-c8e5-47bc-9c06-1f006c415dcf.jpg?auth_key=1872677318-0179b237fc2f47aeb492dba451a1f1f-0-a8aa274d9491bcc3dab7204d287c6f3c" alt="Barber com Coroa">
+                        <div class="overlay"><span>Rei do Corte</span></div>
+                    </div>
+
+                    <!-- Foto 4: Relógio e Ferramentas -->
+                    <div class="gallery-item">
+                        <img src="https://z-cdn-media.chatglm.cn/files/105b093e-3ce2-492a-be29-1d05fb145d5f.jpg?auth_key=1872677318-cc46551c0c414ddda4a4e310cf075edb-0-5655bb09c37dc8e505825a6718a38546" alt="Relógio e Ferramentas Wahl">
+                        <div class="overlay"><span>Precisão</span></div>
+                    </div>
+
+                    <!-- Foto 5: Ferramentas Artísticas -->
+                    <div class="gallery-item">
+                        <img src="https://z-cdn-media.chatglm.cn/files/dfcab679-e17d-463f-83f4-b378bc2dfead.jpg?auth_key=1872677318-71e81f3d88c642e98e3c5c50a0734aee-0-1106f4b8e7c0d6d35335c45a292ea5f1" alt="Ferramentas Criativas">
+                        <div class="overlay"><span>Arte</span></div>
+                    </div>
+
+                    <!-- Foto 6: Navalha e Fumaça -->
+                    <div class="gallery-item">
+                        <img src="https://z-cdn-media.chatglm.cn/files/e8ac3e82-e984-46d5-ac80-20af7c195003.jpg?auth_key=1872677318-57e77c120a5f4e85a51bac01dd0b676c-0-8f7d3e368f2ce6d41eed79257755f750" alt="Navalha Clássica">
+                        <div class="overlay"><span>Clássico</span></div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-
